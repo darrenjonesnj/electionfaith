@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Organizer GOTV Battle Plan (D-6 to E-Day)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font for a modern, highly legible look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3b82f6; /* Tailwind Blue-500 */
+            --bg-dark: #1f2937; /* Tailwind Gray-800 */
+            --bg-light: #f9fafb; /* Tailwind Gray-50 */
+            --card-dark: #374151; /* Tailwind Gray-700 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s;
+        }
+        /* Custom Checkbox Style */
+        input[type="checkbox"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 0.375rem; /* rounded-md */
+            border: 2px solid var(--primary-color);
+            background-color: var(--card-dark);
+            cursor: pointer;
+            display: grid;
+            place-content: center;
+        }
+        input[type="checkbox"]::before {
+            content: "";
+            width: 0.75rem;
+            height: 0.75rem;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--primary-color);
+            border-radius: 0.125rem;
+        }
+        input[type="checkbox"]:checked {
+            border-color: var(--primary-color);
+            background-color: var(--card-dark);
+        }
+        input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
+        /* Dark Mode Focus */
+        .dark-mode-bg {
+            background-color: var(--bg-dark);
+            color: #d1d5db; /* Tailwind Gray-300 */
+        }
+        .card-dark {
+            background-color: var(--card-dark);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="dark-mode-bg min-h-screen p-4 sm:p-8">
+
+    <div id="app" class="max-w-4xl mx-auto space-y-8">
+        <header class="text-center pb-4">
+            <h1 class="text-4xl font-extrabold text-white mb-2">Field Organizer: GOTV Battle Plan</h1>
+            <p class="text-lg text-gray-400">Final 6 Days: Tactical Sprint & Data Integrity</p>
+        </header>
+
+        <!-- Overall Progress Tracker -->
+        <div class="card-dark p-4 rounded-lg">
+            <h2 class="text-xl font-semibold mb-2 text-white">Overall Progress</h2>
+            <div class="flex items-center space-x-4">
+                <div class="flex-grow bg-gray-600 rounded-full h-3">
+                    <div id="progressBar" class="h-3 rounded-full transition-all duration-500" style="width: 0%; background-color: var(--primary-color);"></div>
+                </div>
+                <span id="progressText" class="text-sm font-medium text-white">0% Complete</span>
+            </div>
+        </div>
+
+        <!-- Main Content Sections -->
+        <div id="checklistContainer" class="space-y-6">
+            <!-- Day 6 to Day 4: Data Integrity & Turf Prep -->
+            <div class="card-dark rounded-lg overflow-hidden">
+                <button onclick="toggleSection('day6to4')" class="w-full p-4 text-left font-bold text-xl flex justify-between items-center bg-gray-700 hover:bg-gray-600 transition duration-150">
+                    <span>Day 6 to Day 4: Data Integrity & Turf Prep</span>
+                    <span id="day6to4-icon" class="text-2xl transform rotate-0 transition-transform duration-300">+</span>
+                </button>
+                <div id="day6to4-content" class="p-4 space-y-4 hidden">
+                    <h3 class="text-lg font-semibold text-white border-b border-gray-600 pb-2">Key Action Items: Finalize the Universe</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task1">
+                            <span class="flex-1 text-gray-300">**Refresh All Lists:** Exclude confirmed Early/Absentee Voters. *You cannot afford to waste volunteer time on people who have already voted.*</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task2">
+                            <span class="flex-1 text-gray-300">**Turf Quality Control:** Do a final check of all remaining walk lists/turfs. Are cuts clean, and are there no overlapping pockets of high-priority voters?</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task3">
+                            <span class="flex-1 text-gray-300">**Confirm E-Day Logistics:** Lock in polling locations, volunteer check-in spots, and supply drops. *No more planning, only confirmation.*</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 to Day 1: Volunteer Retention & Surge -->
+            <div class="card-dark rounded-lg overflow-hidden">
+                <button onclick="toggleSection('day3to1')" class="w-full p-4 text-left font-bold text-xl flex justify-between items-center bg-gray-700 hover:bg-gray-600 transition duration-150">
+                    <span>Day 3 to Day 1: Volunteer Retention & Surge</span>
+                    <span id="day3to1-icon" class="text-2xl transform rotate-0 transition-transform duration-300">+</span>
+                </button>
+                <div id="day3to1-content" class="p-4 space-y-4 hidden">
+                    <h3 class="text-lg font-semibold text-white border-b border-gray-600 pb-2">Key Action Items: Manage the People & the Pace</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task4">
+                            <span class="flex-1 text-gray-300">**The "Confirmation Blitz":** Personally call or text all key E-Day shift volunteers. **Confirm they are still coming.**</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task5">
+                            <span class="flex-1 text-gray-300">**Fuel the Army:** Ensure all staging locations are fully stocked with water, snacks, batteries, and the last batch of high-priority literature.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task6">
+                            <span class="flex-1 text-gray-300">**Data Entry & Follow-up:** Establish 2-hour data entry blocks. All volunteer contact must be logged within the hour. **No unentered data is acceptable.**</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Election Day (E-Day): Real-Time Troubleshooting -->
+            <div class="card-dark rounded-lg overflow-hidden">
+                <button onclick="toggleSection('eday')" class="w-full p-4 text-left font-bold text-xl flex justify-between items-center bg-gray-700 hover:bg-gray-600 transition duration-150">
+                    <span>Election Day (E-Day): Real-Time Troubleshooting</span>
+                    <span id="eday-icon" class="text-2xl transform rotate-0 transition-transform duration-300">+</span>
+                </button>
+                <div id="eday-content" class="p-4 space-y-4 hidden">
+                    <h3 class="text-lg font-semibold text-white border-b border-gray-600 pb-2">Key Action Items: Be the Command Center</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task7">
+                            <span class="flex-1 text-gray-300">**The Check-In Game:** Ensure every volunteer who shows up gets a turf/call list **immediately**. Maximize turn-time efficiency.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task8">
+                            <span class="flex-1 text-gray-300">**Turf Replenishment:** As a volunteer returns, get them a new, refreshed turf in minutes.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Logistics" id="task9">
+                            <span class="flex-1 text-gray-300">**The Poll Watcher/Challenger Check-in:** Maintain constant contact with key poll-site volunteers to troubleshoot issues (legal, long lines, visibility).</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emotional Management & Recharge -->
+            <div class="card-dark rounded-lg overflow-hidden">
+                <button onclick="toggleSection('emotional')" class="w-full p-4 text-left font-bold text-xl flex justify-between items-center bg-blue-800 hover:bg-blue-700 transition duration-150 text-white">
+                    <span>Focus Check: Emotional Gauntlet & Personal Recharge</span>
+                    <span id="emotional-icon" class="text-2xl transform rotate-0 transition-transform duration-300">+</span>
+                </button>
+                <div id="emotional-content" class="p-4 space-y-4 hidden">
+                    
+                    <h3 class="text-lg font-semibold text-white border-b border-gray-600 pb-2">The Field Organizer's Emotional Gauntlet</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-400 pl-4">
+                        <li>**The "I Can't Find a Ride" Syndrome:** Have a triage list of solutions ready (backup driver, micro-turf). **Do not take the volunteer's stress on as your own.**</li>
+                        <li>**Management Pressure:** Shield your volunteers from top-down panic. Report back to management with **facts**—not anxiety.</li>
+                        <li>**Vicarious Exhaustion:** End every shift with a sincere, high-energy thank you. Your main emotional currency now is *gratitude*.</li>
+                    </ul>
+
+                    <h3 class="text-lg font-semibold text-white border-b border-gray-600 pt-4 pb-2">Personal Survival Guide</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Personal" id="task10">
+                            <span class="flex-1 text-gray-300">**The "Pocket Snack" Rule:** Restock your high-protein, non-messy emergency stash for quick fuel.</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Personal" id="task11">
+                            <span class="flex-1 text-gray-300">**The 3-Minute Phone Detox:** Sit for three minutes between tasks. Silence your phone. Look at a tree/sky/dash. **Do not look at a screen.**</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" data-task-group="Personal" id="task12">
+                            <span class="flex-1 text-gray-300">**The E-Day Uniform:** Lay out comfortable, layered E-Day clothes and your best walking shoes now.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tasks = document.querySelectorAll('input[type="checkbox"][data-task-group="Logistics"], input[type="checkbox"][data-task-group="Personal"]');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const totalTasks = tasks.length;
+        const storageKey = 'fieldOrganizerGOTVProgress';
+
+        // Load state from localStorage on page load
+        function loadProgress() {
+            const savedState = localStorage.getItem(storageKey);
+            if (savedState) {
+                const checkedIds = JSON.parse(savedState);
+                tasks.forEach(task => {
+                    if (checkedIds.includes(task.id)) {
+                        task.checked = true;
+                    }
+                });
+            }
+            updateProgress();
+        }
+
+        // Save state to localStorage
+        function saveProgress() {
+            const checkedIds = Array.from(tasks)
+                .filter(task => task.checked)
+                .map(task => task.id);
+            localStorage.setItem(storageKey, JSON.stringify(checkedIds));
+        }
+
+        // Update the progress bar and text
+        function updateProgress() {
+            const completedTasks = Array.from(tasks).filter(task => task.checked).length;
+            const percentage = (completedTasks / totalTasks) * 100;
+            
+            progressBar.style.width = `${percentage.toFixed(0)}%`;
+            progressText.textContent = `${completedTasks}/${totalTasks} Tasks (${percentage.toFixed(0)}% Complete)`;
+            
+            saveProgress();
+        }
+
+        // Attach event listeners and apply text decoration
+        tasks.forEach(task => {
+            task.addEventListener('change', (e) => {
+                const span = e.target.nextElementSibling;
+                if (e.target.checked) {
+                    span.classList.add('line-through', 'opacity-50');
+                } else {
+                    span.classList.remove('line-through', 'opacity-50');
+                }
+                updateProgress();
+            });
+
+            // Initial text decoration based on saved state
+            const span = task.nextElementSibling;
+            if (task.checked) {
+                span.classList.add('line-through', 'opacity-50');
+            } else {
+                span.classList.remove('line-through', 'opacity-50');
+            }
+        });
+
+        // Toggle visibility of content sections
+        function toggleSection(id) {
+            const content = document.getElementById(`${id}-content`);
+            const icon = document.getElementById(`${id}-icon`);
+            const isHidden = content.classList.contains('hidden');
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.textContent = '–';
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.textContent = '+';
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        window.onload = loadProgress;
+
+        // Expose the function globally for the buttons to work
+        window.toggleSection = toggleSection;
+
+    </script>
+</body>
+</html>
